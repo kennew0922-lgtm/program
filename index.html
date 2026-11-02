@@ -1078,7 +1078,7 @@
                     </tbody>
     </table>
 
-    <div class="section-title-yellow">BASIC BATCH TEMPLATE 【初級魔法】</div>
+    <div class="section-title-yellow">BASIC BATCH TEMPLATE 【超初級魔法】</div>
 
      <table>
         <tbody>
@@ -1086,11 +1086,9 @@
             <tr>
                 <td>
                     @echo off<br>
-                    <br>
                     chcp 65001 > nul<br>
                     <br>
                     :: 💫 Chrome起動でexaple 直ルート起動魔法<br>
-                    <br>
                     start "" "C:\Program Files\Google\Chrome\Application\chrome.exe" "https://exaple.com/"<br>
                     <br>
                     exit
@@ -1103,11 +1101,9 @@
             <tr>
                 <td>
                     @echo off<br>
-                    <br>
                     chcp 65001 > nul<br>
                     <br>
                     :: 💫 Chrome起動でexaple アプリで起動魔法<br>
-                    <br>
                     start "" "C:\Program Files\Google\Chrome\Application\chrome.exe" --app="https://exaple.com/"<br>
                     <br>
                     exit
@@ -1116,6 +1112,36 @@
                 上記の魔法に「--app=」を追加するだけです<br>
                 これもティラノと組み合わせると……<br>
                 JavaScriptでPWAを開く方が楽ですが……できないケースの場合に……
+                </span></td>
+            </tr> 
+
+                    </tbody>
+    </table>
+
+        <div class="section-title-yellow">BASIC BATCH TEMPLATE 【初級魔法】</div>
+
+     <table>
+        <tbody>
+
+            <tr>
+                <td>
+                    @echo off<br>
+                    chcp 65001 > nul<br>
+                    <br>
+                    :: 🌸PowerShellを使って Win + Shift + R を送信（スクショ）🌸<br>
+                    :: ⚡魔法記号 「 Shift="+" Ctrl="^" Alt="%" Win="#" 」
+                    :: ⚡魔法記号 「 Enter="{ENTER}" Tab="{TAB}" Delete="{DEL}" Backspace="{BACKSPACE}" 」
+                    :: ⚡魔法記号 「 Home="{HOME}" End="{END}" Page Up"{PGUP}" Page Down"{PGDN}" 」
+                    :: ⚡魔法記号 「 Fキー="{F1}～{F12}" 上キー="{UP}" 下キー"{DOWN}" 左キー"{LEFT}" 右キー"{RIGHT}"  」
+                    :: 💡アルファベットと数字はそのままでOKです
+                    :: 🔥記述例 「 ^c （Ctrl + C） 」「 %+{ESC} （Alt + Shift + ESC） 」「 +#s （Win + Shift + S） 」
+                    powershell -c "$wshell = New-Object -ComObject wscript.shell; $wshell.SendKeys('+#r')"<br>
+                    <br>
+                    exit
+                </td>
+                <td><span class="key">PowerShellを使ってショートカットキーなどを押します<br>
+                ティラノやelectronのボタンでbatを叩けばショートカットボタン実装<br>
+                これを活用すれば<a href="https://support.microsoft.com/ja-jp/accessibility/windows/keyboard-shortcuts-in-windows" target="_blank" rel="noopener noreferrer" style="sans-serif; color: #FFD700; font-weight: bold; border-bottom: 1px solid #FFD700;text-decoration: none;" >Windowsのショートカットキー機能</a>は全てボタンをポチで発動可能になります
                 </span></td>
             </tr> 
 
