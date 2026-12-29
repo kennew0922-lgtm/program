@@ -874,6 +874,125 @@
 
     <br><br><br><br>
 
+<div class="section-title">C# CODE（C Sharp）</div>
+<a href="https://ja.wikipedia.org/wiki/JavaScript" target="_blank" rel="noopener noreferrer" ><img src="https://socrarius-tool.com/program/banner17.png" class="banner-img"><a>
+<br>
+    <table>
+        <tbody>
+            <tr>
+                <td>// コメント</td>
+                <td><span class="key">1行コメント（JSとまったく同じ）</span></td>
+            </tr>
+            <tr>
+                <td>/* コメント */</td>
+                <td><span class="key">複数行（ブロック）コメント（JSとまったく同じ）</span></td>
+            </tr>
+            <tr>
+                <td>/// &lt;summary&gt;</td>
+                <td><span class="key">ドキュメントコメント。関数やクラスの説明を書くときに使います。</span></td>
+            </tr>
+            <tr>
+                <td>\n / Environment.NewLine</td>
+                <td><span class="key">文章の改行（Windows環境で確実に改行したいときは後者もよく使われます）</span></td>
+            </tr>
+            <tr>
+                <td>\"</td>
+                <td><span class="key">「 " 」を文字として認識させる（文字列の先頭に @ をつけると \ をそのまま文字として扱えます）</span></td>
+            </tr>
+            <tr>
+                <td>using System;</td>
+                <td><span class="key">機能読み込み。コードの一番上に書いて、使う機能（UIや通信など）を呼び出します。</span></td>
+            </tr>
+            <tr>
+                <td>const</td>
+                <td><span class="key">定数宣言。後から絶対に変えない固定値を入れる箱を作ります（JSのconstと同じ）。</span></td>
+            </tr>
+            <tr>
+                <td>var / int / string / bool</td>
+                <td><span class="key">変数宣言。varは自動判定、intは整数、stringは文字列、boolはtrue/falseを入れます。</span></td>
+            </tr>
+            <tr>
+                <td>$"文字 {変数}"</td>
+                <td><span class="key">文字列補間。JSのバッククォート（`文字 ${変数}`）と同じで、文字列の中に変数を埋め込めます。</span></td>
+            </tr>
+            <tr>
+                <td>Console.WriteLine()</td>
+                <td><span class="key">出力。JSの console.log() と同じで、デバッグ用の画面に結果を表示します（Unityでは Debug.Log()）。</span></td>
+            </tr>
+            <tr>
+                <td>void 関数名() { }</td>
+                <td><span class="key">関数（メソッド）。ひとまとめの処理に名前をつけます。voidは「戻り値なし」の意味です。</span></td>
+            </tr>
+            <tr>
+                <td>if / else if / else</td>
+                <td><span class="key">分岐。「もし〜ならA、そうでなければB」と処理を分けます（JSとまったく同じ）。</span></td>
+            </tr>
+            <tr>
+                <td>for / foreach</td>
+                <td><span class="key">繰り返し。大量のデータを順番に処理します（C#では forEach ではなく小文字で foreach と書きます）。</span></td>
+            </tr>
+            <tr>
+                <td>return</td>
+                <td><span class="key">戻り値。関数の処理結果を外に返します（JSとまったく同じ）。</span></td>
+            </tr>
+            <tr>
+                <td>async / await</td>
+                <td><span class="key">非同期処理。通信や重い処理が終わるまで画面が固まらないように待ちます（JSとほぼ同じ感覚）。</span></td>
+            </tr>
+            <tr>
+                <td>try { } catch (Exception e) { }</td>
+                <td><span class="key">エラー対策。アプリが強制終了（クラッシュ）するのを防いでエラー内容をキャッチします。</span></td>
+            </tr>
+            <tr>
+                <td>Color.FromArgb(255, 73, 163, 226)</td>
+                <td><span class="key">"Windowsアプリ系の色指定" = 「(透明度A, 赤R, 緑G, 青B) の順！CSSのrgba()と透明度の位置が逆なので注意♪」<br>
+                "数値の範囲" = 「すべて 0〜255 の整数（CSSの透明度 0.2 は 255×0.2 = 51 に変換）」<br>
+                "※Unityの場合" = 「new Color(0.28f, 0.64f, 0.89f, 1.0f) のように 0.0f〜1.0f の小数で指定します」</span></td>
+            </tr>
+            <tr>
+                <td>var / string / int</td>
+                <td><span class="key">"var" = 「右側の値から型をAIやコンパイラに自動判定させる便利な書き方（JSのlet感覚で使える♪）」<br>
+                "string" = 「必ずダブルクォーテーション " " で囲む（JSと違ってシングルクォーテーション ' ' は1文字専用！）」<br>
+                "※使い分けのコツ" = 「微調整で書き換えるときは var にしておくと型エラーが出にくくて楽！」</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+            <div class="section-title-yellow">C# 実用コピペテンプレート（色変換・音声再生・ファイル読み書き）</div>
+
+<table>
+    <tbody>
+        <tr>
+            <td>
+                string path = @"C:\Users\Name\Desktop\test.txt";<br>
+                string text = $"1行目\n2行目\nパス: {path}";
+            </td>
+            <td><span class="key">C#内のテキスト文に改行とファイルパスを入れる方法<br>"\n" が改行<br>先頭に "@" をつけるとフォルダ区切りの "\" を重ねずにそのまま書けます<br>先頭に "$" をつけると {変数} で中身を埋め込めます</span></td>
+        </tr>  
+        <tr>
+            <td>
+                // 1. CSSのカラーコード（#49A3E2）をそのままWindowsアプリの色に変換<br>
+                System.Drawing.Color myColor = System.Drawing.ColorTranslator.FromHtml("#49A3E2");<br>
+                <br>
+                // 2. UnityでCSSのカラーコード（#49A3E2）をそのまま変換<br>
+                UnityEngine.ColorUtility.TryParseHtmlString("#49A3E2", out UnityEngine.Color unityColor);
+            </td>
+            <td><span class="key">CSSのカラーコードをそのままC#で使う魔法<br>数値の計算が面倒なときは、AIが書いた Color.FromArgb(...) をこれに書き換えるとCSS感覚で色調整できます♪</span></td>
+        </tr>
+        <tr>
+            <td>
+                // WAVファイルをシンプルに鳴らす（Windows標準機能）<br>
+                using System.Media;<br>
+                <br>
+                SoundPlayer player = new SoundPlayer(@"magic20.wav");<br>
+                player.Play(); // 非同期で再生（PlaySync() にすると鳴り終わるまで待機）
+            </td>
+            <td><span class="key">🎵 C#（Windowsアプリ）で効果音を鳴らす魔法 🎵<br>標準機能は .wav 専用です（.mp3 を鳴らしたいときは NAudio や MediaPlayer を使います）</span></td>
+        </tr>
+    </tbody>
+</table>
+
+    <br><br><br><br>
 
 
 <div class="section-title">PYTHON CODE</div>
